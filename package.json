@@ -1,0 +1,34 @@
+{
+  "name": "achei-baratinho-bot-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+"scripts": {
+  "build": "tsc -p tsconfig.json",
+  "db:test": "npm run build && node dist/scripts/test_db.js",
+  "db:test:direct": "npm run build && node dist/scripts/test_db_direct.js",
+  "db:init": "npm run build && node dist/scripts/db_init.js",
+  "ingest:mlb": "npm run build && node dist/src/jobs/ingest_mlb.js",
+  "post:telegram": "npm run build && node dist/src/jobs/post_telegram.js",
+  "dev": "npm run build && node dist/src/index.js",
+  "meli:auth": "npm run build && node dist/scripts/meli_auth_start.js",
+  "meli:exchange": "npm run build && node dist/scripts/meli_exchange_code.js",
+  "meli:refresh": "npm run build && node dist/scripts/meli_refresh.js",
+  "meli:check": "npm run build && node dist/scripts/meli_token_check.js"
+},
+  "dependencies": {
+    "axios": "^1.7.7",
+    "dotenv": "^16.4.5",
+    "node-cron": "^3.0.3",
+    "pg": "^8.12.0",
+    "pino": "^9.4.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.4",
+    "@types/node-cron": "^3.0.11",
+    "@types/pg": "^8.15.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.2"
+  }
+}
